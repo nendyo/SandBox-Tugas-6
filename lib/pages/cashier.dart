@@ -1,13 +1,16 @@
-import 'package:flutter/material.dart';
+import 'package:kasirku/models/product_model.dart';
+import 'package:kasirku/providers/cart_provider.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:kasirku/colors.dart';
 import 'package:kasirku/components/components.dart';
 import 'package:kasirku/pages/checkout.dart';
 import 'package:kasirku/pages/product.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:provider/provider.dart';
 
 class CashierPage extends StatefulWidget {
-  const new({super.key});
+  const CashierPage({super.key});
 
   @override
   State<CashierPage> createState() => _CashierPageState();
@@ -16,8 +19,40 @@ class CashierPage extends StatefulWidget {
 class _CashierPageState extends State<CashierPage> {
   final searchController = TextEditingController();
 
+  final List<ProductModel> products = [
+    ProductModel(
+      id: 'PRD-001',
+      image: 'assets/images/Sepatu OR.jpg',
+      name: 'Sepatu',
+      price: 200000,
+      unit: '-',
+    ),
+    ProductModel(
+      id: 'PRD-002',
+      image: 'assets/images/Tas.jpg',
+      name: 'Tas',
+      price: 150000,
+      unit: '-',
+    ),
+    ProductModel(
+      id: 'PRD-003',
+      image: 'assets/images/Jaket.jpg',
+      name: 'Jaket',
+      price: 250000,
+      unit: '-',
+    ),
+    ProductModel(
+      id: 'PRD-004',
+      image: 'assets/images/Celana.jpg',
+      name: 'Celana',
+      price: 100000,
+      unit: '-',
+    ),
+  ];
+
   @override
   Widget build(BuildContext context) {
+    final cart = context.watch<CartProvider>();
     return Scaffold(
       appBar: AppBar(
         title: Text('Kasir'),
@@ -49,7 +84,7 @@ class _CashierPageState extends State<CashierPage> {
           Expanded(
             child: GridView.builder(
               padding: const EdgeInsets.fromLTRB(24, 12, 24, 100),
-              itemCount: 7,
+              itemCount: products.length,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 mainAxisSpacing: 12,
@@ -57,55 +92,64 @@ class _CashierPageState extends State<CashierPage> {
                 childAspectRatio: 3 / 4,
               ),
               itemBuilder: (context, index) {
-                return CardProduct();
+                final product = products[index];
+                return CardProduct(
+                  data: product,
+                  qty: cart.productQty(product.id),
+                );
               },
             ),
           ),
         ],
       ),
-      floatingActionButton: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          GestureDetector(
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => CheckoutPage()),
-              );
-            },
-            child: Container(
-              margin: EdgeInsets.symmetric(horizontal: 24),
-              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              decoration: BoxDecoration(
-                color: AppColors.primary,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Row(
-                spacing: 16,
-                children: [
-                  Icon(LucideIcons.shoppingCart, color: AppColors.white),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+      floatingActionButton: cart.items.isEmpty
+          ? null
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => CheckoutPage()),
+                    );
+                  },
+                  child: Container(
+                    margin: EdgeInsets.symmetric(horizontal: 24),
+                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      spacing: 16,
                       children: [
-                        RegularText.semiBold('3 Item', color: AppColors.white),
-                        RegularText.semiBold(
-                          NumberFormat.currency(
-                            locale: 'id',
-                            symbol: 'Rp ',
-                          ).format(500000),
-                          color: AppColors.white,
+                        Icon(LucideIcons.shoppingCart, color: AppColors.white),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              RegularText.semiBold(
+                                '${cart.items.length} Item',
+                                color: AppColors.white,
+                              ),
+                              RegularText.semiBold(
+                                NumberFormat.currency(
+                                  locale: 'id',
+                                  symbol: 'Rp ',
+                                ).format(cart.totalPrice),
+                                color: AppColors.white,
+                              ),
+                            ],
+                          ),
                         ),
+                        Icon(LucideIcons.chevronRight, color: AppColors.white),
                       ],
                     ),
                   ),
-                  Icon(LucideIcons.chevronRight, color: AppColors.white),
-                ],
-              ),
+                ),
+              ],
             ),
-          ),
-        ],
-      ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }

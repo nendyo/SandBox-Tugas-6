@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:kasirku/providers/cart_provider.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kasirku/themes.dart';
+import 'package:provider/provider.dart';
 
 import 'pages/login.dart';
 
@@ -12,10 +14,13 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: AppThemes.light,
-      home: LoginPage(),
+    return ChangeNotifierProvider(
+      create: (context) => CartProvider(),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: AppThemes.light,
+        home: LoginPage(),
+      ),
     );
   }
 }
