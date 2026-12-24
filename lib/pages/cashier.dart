@@ -10,7 +10,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 class CashierPage extends StatefulWidget {
-  const CashierPage({super.key});
+  const new({super.key});
 
   @override
   State<CashierPage> createState() => _CashierPageState();
@@ -22,31 +22,24 @@ class _CashierPageState extends State<CashierPage> {
   final List<ProductModel> products = [
     ProductModel(
       id: 'PRD-001',
-      image: 'assets/images/Sepatu OR.jpg',
-      name: 'Sepatu',
-      price: 200000,
-      unit: '-',
+      image: 'https://ui-avatars.com/api/?name=Buah+Anggur&background=random',
+      name: 'Buah Anggur',
+      price: 5000,
+      unit: 'Ons',
     ),
     ProductModel(
       id: 'PRD-002',
-      image: 'assets/images/Tas.jpg',
-      name: 'Tas',
-      price: 150000,
-      unit: '-',
+      image: 'https://ui-avatars.com/api/?name=Buah+Rambutan&background=random',
+      name: 'Buah Rambutan',
+      price: 15000,
+      unit: 'Kg',
     ),
     ProductModel(
       id: 'PRD-003',
-      image: 'assets/images/Jaket.jpg',
-      name: 'Jaket',
-      price: 250000,
-      unit: '-',
-    ),
-    ProductModel(
-      id: 'PRD-004',
-      image: 'assets/images/Celana.jpg',
-      name: 'Celana',
-      price: 100000,
-      unit: '-',
+      image: 'https://ui-avatars.com/api/?name=Buah+Mangga&background=random',
+      name: 'Buah Mangga',
+      price: 25000,
+      unit: 'Kg',
     ),
   ];
 

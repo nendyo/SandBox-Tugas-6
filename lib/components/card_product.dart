@@ -42,7 +42,7 @@ class CardProduct extends StatelessWidget {
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(10),
-                child: Image.asset(data.image, fit: BoxFit.cover),
+                child: Image.network(data.image, fit: BoxFit.cover),
               ),
             ),
           ),
@@ -118,7 +118,7 @@ class CardProduct extends StatelessWidget {
                           ),
                         ),
                         onPressed: () {
-                          context.read<CartProvider>().removeFromCart(data);
+                          context.read<CartProvider>().removeFromCart(data.id);
                         },
                         child: Icon(LucideIcons.minus),
                       ),
@@ -134,7 +134,9 @@ class CardProduct extends StatelessWidget {
                           ),
                         ),
                         onPressed: () {
-                          context.read<CartProvider>().addToCart(data);
+                          context.read<CartProvider>().incrementProduct(
+                            data.id,
+                          );
                         },
                         child: Icon(LucideIcons.plus),
                       ),
@@ -145,7 +147,7 @@ class CardProduct extends StatelessWidget {
                   height: 32,
                   child: ElevatedButton(
                     onPressed: () {
-                      context.read<CartProvider>().addToCart(data);
+                      context.read<CartProvider>().addToCart(data.toCart());
                     },
                     style: ElevatedButton.styleFrom(
                       padding: EdgeInsets.zero,
